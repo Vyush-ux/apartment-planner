@@ -1314,8 +1314,14 @@ $('#form').onsubmit=e=>{
 function parseDims(text){
   const t=text.replace(/ /g,' ').replace(/\s+/g,' ');const num=s=>parseFloat(s.replace(',','.'));
   const toCm=(v,u)=>{v=num(v);u=(u||'').toLowerCase();return u==='mm'?v/10:u==='m'?v*100:(!u&&v>400?v/10:v)};
-  const out={};const lab=(keys,name)=>{const m=t.match(new RegExp('(?:'+keys+')\\s*[:=]?\\s*(?:ca\\.?|approx\\.?)?\\s*(\\d{1,4}(?:[.,]\\d+)?)\\s*(mm|cm|m)?\\b','i'));if(m)out[name]=toCm(m[1],m[2])};
-  lab('breite|width|länge|laenge|length','w');lab('tiefe|depth','d');lab('höhe|hoehe|height','h');
+  const out={};
+  // every labelled size, without the partial ones (seat height, clearance, armrests ...)
+  const all=keys=>[...t.matchAll(new RegExp('([a-zäöüß]*)(?:'+keys+')([a-zäöüß .:=()/-]{0,32}?)\\s*(\\d{1,4}(?:[.,]\\d+)?)\\s*(mm|cm|m)?(?![a-z²³])','gi'))]
+    .filter(m=>(m[4]||m[2].length<4)&&!/sitz|seat|arm|unter|under|frei|clear|bein|\bleg|fu(ß|ss)|foot|base|sockel|kabel|cable|matratze|fach|max|min|breite|width|tiefe|depth|höhe|height|länge|length/i.test(m[1]+' '+m[2])).map(m=>toCm(m[3],m[4]));
+  const W=all('breite|width'),L=all('länge|laenge|length'),D=all('tiefe|depth'),H=all('höhe|hoehe|height'),R=all('durchmesser|diameter');
+  if(W.length)out.w=W[0];if(D.length)out.d=D[0];if(H.length)out.h=Math.max(...H);   // height with cushions beats height without
+  if(L.length){if(!out.w)out.w=L[0];else if(!out.d){out.d=Math.min(out.w,L[0]);out.w=Math.max(out.w,L[0])}}
+  if(R.length){const r=Math.max(...R);out.w=out.w||r;out.d=out.d||r}
   {const m=t.match(/(\d{1,2}[.,]\d{3}|\d{2,5})\s*(?:lm|lumen)\b/i);if(m)out.lm=+m[1].replace(/[.,]/g,'')}
   {const m=t.match(/\b(1[89]\d{2}|[2-6]\d{3})\s*K\b/);if(m)out.cct=+m[1]}
   if(!(out.w&&out.d&&out.h)){
@@ -1352,13 +1358,13 @@ $('#impLink').onclick=async()=>{
     if(price&&!$('#f_price').value)$('#f_price').value=price;
     const qv=v=>v==null?null:typeof v==='object'?{v:v.value??v['@value'],u:v.unitCode||v.unitText}:{v};
     const dims={};for(const [k,key] of [['w','width'],['d','depth'],['h','height']]){const q=qv(p[key]);if(q?.v){const x=parseFloat(String(q.v).replace(',','.'));const u=(q.u||'').toString().toLowerCase();dims[k]=u.includes('mm')||u==='mmt'?x/10:u==='mtr'||u==='m'?x*100:x}}
-    const td=parseDims((doc.body?.textContent||'').slice(0,200000)+' '+(p.description||''));
+    doc.querySelectorAll('script,style,noscript,template,svg').forEach(e=>e.remove());const words=(doc.body?.innerHTML||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').replace(/(?:Verpackung|Packaging)\b.{0,250}?(?:Breite|Width|Länge|Length):.*$/i,'').slice(0,200000);const td=parseDims(words+' '+(p.description||''));
     for(const k of ['w','d','h'])dims[k]=dims[k]||td[k];
     const n=applyDims(dims);
     const cands=[...[].concat(p.image||[]).map(i=>typeof i==='string'?i:i?.contentUrl||i?.url),meta('og:image')].filter(Boolean).slice(0,3);
     let imgOk=false;
     for(const c of cands){try{formImg=await downscale(await readFile(await viaProxy(new URL(c,url).href,true)));setPv();imgOk=true;await matchColor();break}catch(e){}}
-    setImp(`${name?'Name ✓  ':''}${price?'Price ✓  ':''}${n===3?'Dimensions ✓  ':n?`Only ${n} of 3 dimensions found  `:'No dimensions found  '}${imgOk?'Photo ✓':'No photo'}. Check the numbers against the product page.`,n===3?'ok':'err');
+    setImp(`${name?'Name ✓  ':''}${price?'Price ✓  ':''}${n===3?'Dimensions ✓  ':`Not on the page: ${[['w','width'],['d','depth'],['h','height']].filter(([k])=>!dims[k]).map(x=>x[1]).join(', ')} (fill in yourself)  `}${imgOk?'Photo ✓':'No photo'}. Check the numbers against the product page.`,n===3?'ok':'err');
   }catch(e){setImp('Could not read that page ('+(e.message||e)+'). Many shops block this. Paste the dimensions text below or type the numbers.','err')}
   btn.disabled=false;
 };
