@@ -653,7 +653,6 @@ function toggleGang(si,k){const L=SWITCHES[si].gangs[k],on=!L.some(id=>LON[id]);
 
 /* built-in joinery fronts and window sashes: cut out of the merged shell at load, each hinged at its own edge */
 const ACTS=[],actGroup=new THREE.Group();scene.add(actGroup);
-const innerM=new THREE.MeshStandardMaterial({color:0xefebe3,roughness:.85,emissive:0x56524b});   // a little self-light stands in for the room's bounce
 const JFACE={J01:['x',1],J06:['x',1],J04:['x',1],J02:['z',1],J03:['x',-1]};
 const JNAME={J01:'hall wardrobe',J02:'corridor wardrobe',J06:'bedroom wardrobe',J04:'tall kitchen unit',J03:'kitchen cabinet',J05:'vanity',J05m:'mirror cabinet'};
 function meshComps(mesh){const g=mesh.geometry,p=g.attributes.position,ix=g.index?.array,nt=(ix?ix.length:p.count)/3,tv=t=>ix?ix[t]:t;
@@ -694,6 +693,31 @@ function cutOut(mesh,parts){
     for(const [tris,mat,remap] of groups){if(!tris.length)continue;const ng=build(tris);if(remap)remapUV(ng,'uv1',remap[0],remap[1]);if(pt.shift)ng.translate(pt.shift.x,pt.shift.y,pt.shift.z);ng.translate(-pt.pivot.x,-pt.pivot.y,-pt.pivot.z);
       const nm=new THREE.Mesh(ng,mat);nm.castShadow=mesh.castShadow;nm.receiveShadow=mesh.receiveShadow;nm.renderOrder=mesh.renderOrder;nm.userData.act=pt.key;pt.group.add(nm)}});
   const old=mesh.geometry;mesh.geometry=build(rest);old.dispose()}
+/* cabinet interiors: real hollow boxes behind the fronts. Every wall is shaded by how much of the opening it can see, so the depth reads */
+const cavM=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.8,emissive:0x6b665b,envMapIntensity:.6,clippingPlanes:[clip]});
+cavM.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance*=vColor;')};
+const shelfGlass=new THREE.MeshStandardMaterial({color:0xcfe0dc,roughness:.12,transparent:true,opacity:.45,clippingPlanes:[clip]});
+const BAYS=[];   // one per compartment: its doors, the interior (drawn when open) and the lid (the closed look, drawn when shut)
+const T_PALE=[.90,.88,.84],T_OAK=[.70,.53,.36],T_WHITE=[.93,.95,.96],T_STEEL=[.56,.58,.59],T_CHROME=[.50,.50,.50];
+function geoBuf(){const P=[],N=[],C=[];
+  const quad=(q,n,cols)=>{const e1=[0,1,2].map(i=>q[1][i]-q[0][i]),e2=[0,1,2].map(i=>q[2][i]-q[0][i]),c=(e1[1]*e2[2]-e1[2]*e2[1])*n[0]+(e1[2]*e2[0]-e1[0]*e2[2])*n[1]+(e1[0]*e2[1]-e1[1]*e2[0])*n[2];
+    for(const i of c>0?[0,1,2,0,2,3]:[0,2,1,0,3,2]){P.push(...q[i]);N.push(...n);C.push(...cols[i])}};
+  return{quad,
+    // hollow box: opening at c=0 (size A x B), going D deep. map(a,b,c) places it
+    cavity(map,A,B,D,tint){const G=6,F=(p,n)=>{let f=0;const da=A*B/36;for(let i=0;i<6;i++)for(let j=0;j<6;j++){const r=[(i+.5)*A/6-p[0],(j+.5)*B/6-p[1],-p[2]],l2=r[0]**2+r[1]**2+r[2]**2+da*.3,l=Math.sqrt(l2),cp=(n[0]*r[0]+n[1]*r[1]+n[2]*r[2])/l;if(cp>0)f+=cp*p[2]/l/(Math.PI*l2)*da}return Math.min(1,f)};
+      const o=map(0,0,0),face=(p0,du,dv,n)=>{const e=map(...n),wn=[0,1,2].map(i=>e[i]-o[i]),at=(i,j)=>[0,1,2].map(k=>p0[k]+du[k]*i/G+dv[k]*j/G),g=[];
+        for(let i=0;i<=G;i++){g.push([]);for(let j=0;j<=G;j++){const q=at(i,j),qi=q.map((v,k)=>Math.min([A,B,D][k]-.004,Math.max(.004,v))),a=.20+.80*Math.min(1,1.3*Math.pow(F(qi,n),.62));g[i].push([map(...q),tint.map(t=>t*a)])}}
+        for(let i=0;i<G;i++)for(let j=0;j<G;j++){const c=[g[i][j],g[i+1][j],g[i+1][j+1],g[i][j+1]];quad(c.map(x=>x[0]),wn,c.map(x=>x[1]))}};
+      face([0,0,D],[A,0,0],[0,B,0],[0,0,-1]);face([0,0,0],[0,B,0],[0,0,D],[1,0,0]);face([A,0,0],[0,B,0],[0,0,D],[-1,0,0]);face([0,0,0],[A,0,0],[0,0,D],[0,1,0]);face([0,B,0],[A,0,0],[0,0,D],[0,-1,0])},
+    // solid box
+    slab(map,a,b,tint,k=1){const o=map(0,0,0);for(let ax=0;ax<3;ax++)for(const sd of [0,1]){const u=(ax+1)%3,v=(ax+2)%3,n=[0,0,0];n[ax]=sd?1:-1;const e=map(...n),wn=[0,1,2].map(i=>e[i]-o[i]),q=[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>{const c=[0,0,0];c[ax]=sd?b[ax]:a[ax];c[u]=x?b[u]:a[u];c[v]=y?b[v]:a[v];return map(...c)});const col=tint.map(t=>t*k);quad(q,wn,[col,col,col,col])}},
+    mesh(mat=cavM){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));const m=new THREE.Mesh(g,mat);m.receiveShadow=true;return m}}}
+// a drawer: four sides, a floor, open at the top. map(a,b,c): a across, b back from the front, c down from the rim
+function drawerBox(W,L,H,map,key,opt={}){const g=geoBuf(),t=.013,m2=(a,b,c)=>map(a+t+.0004,b+.0004,c);
+  g.cavity(m2,W-2*t-.0008,L-t-.0008,H,opt.tint||T_PALE);
+  g.slab(map,[0,0,0],[t,L,H+.01],T_PALE,.92);g.slab(map,[W-t,0,0],[W,L,H+.01],T_PALE,.92);g.slab(map,[t,L-t,0],[W-t,L,H+.01],T_PALE,.92);g.slab(map,[t,0,H+.001],[W-t,L-t,H+.01],T_PALE,.7);
+  if(opt.tray){const w=W-2*t,n=Math.max(2,Math.round(w/.11));for(let i=1;i<n;i++)g.slab(map,[t+w*i/n-.003,.03,H-.045],[t+w*i/n+.003,L*.68,H-.001],T_OAK,.95);g.slab(map,[t+.002,L*.68,H-.045],[W-t-.002,L*.68+.006,H-.001],T_OAK,.95)}
+  const m=g.mesh();m.castShadow=true;m.userData.act=key;return m}
 function setupActs(){
   const by={};aptModel.updateMatrixWorld(true);
   aptModel.traverse(o=>{if(!o.isMesh||/^door_/.test(o.name)||/^door_/.test(o.parent?.name||''))return;if(!o.matrixWorld.equals(new THREE.Matrix4()))return;const n=[].concat(o.material)[0].name;(by[n]=by[n]||[]).push(o)});
@@ -718,10 +742,56 @@ function setupActs(){
     const grp=new THREE.Group();grp.position.copy(pv);actGroup.add(grp);const key='cab:'+ACTS.length;
     ACTS.push({key,kind,grp,base:pv.clone(),N:f.N,U:f.U,s:f.s,e,t:0,to:0,J:f.J,pos:f.C,lock});
     const bk=V3();bk[f.N]=-f.s;addCut(f.c,pv,grp,key,{back:bk});f.pulls.forEach(p=>addCut(p,pv,grp,key,{shift:p.shift}));
-    // what you see when it opens: a pale carcass interior (sits inside the closed front, so the shadow gaps stay dark) or a drawer box
-    const back=f.s>0?b.min[f.N]:b.max[f.N],wU=b.max[f.U]-b.min[f.U],cU=(b.min[f.U]+b.max[f.U])/2,cY=(b.min.y+b.max.y)/2,sz=(n,u,y)=>f.N==='x'?[n,y,u]:[u,y,n];
-    if(kind==='drawer'){const bx=new THREE.Mesh(new THREE.BoxGeometry(...sz(.42,wU-.05,h-.06)),innerM),c=V3();c[f.N]=back-f.s*.212;c[f.U]=cU;c.y=cY+.01;bx.position.copy(c).sub(pv);bx.receiveShadow=true;grp.add(bx)}
-    else{const pl=new THREE.Mesh(new THREE.BoxGeometry(...sz(.001,wU,h)),innerM),c=V3();c[f.N]=back+f.s*.0012;c[f.U]=cU;c.y=cY;pl.position.copy(c);pl.receiveShadow=true;actGroup.add(pl)}}
+    f.key=key;f.kind=kind;f.e=e;f.back=f.s>0?b.min[f.N]:b.max[f.N];
+    if(kind==='drawer'){const wU=w-.06,H=Math.min(h-.07,.17),fp=APT.joinery.find(j=>j.id===f.J).fp,D=Math.abs(f.back-(f.s>0?fp[f.N==='x'?0:1]:fp[f.N==='x'?2:3])),L=Math.min(D-.05,.52),top=b.min.y+.035+H,A=ACTS.at(-1);A.tr=L-.07;
+      grp.add(drawerBox(wU,L,H,(a,bb,c)=>{const q=V3();q[f.U]=b.min[f.U]+.03+a;q[f.N]=f.back-f.s*bb;q.y=top-c;q.sub(pv);return[q.x,q.y,q.z]},key,{tray:b.max.y>.8}))}}
+  // hollow out the carcasses: every front gets a real opening (a pair of doors that meet in the middle shares one)
+  {const used=new Set(),holes=[];
+    for(const f of fronts){if(used.has(f))continue;used.add(f);const mem=[f];
+      if(f.kind==='door'){const o=fronts.find(o=>o!==f&&!used.has(o)&&o.kind==='door'&&o.J===f.J&&o.e===-f.e&&Math.abs(o.back-f.back)<.01&&Math.abs(o.c.box.min.y-f.c.box.min.y)<.03&&Math.abs(o.c.box.max.y-f.c.box.max.y)<.03&&
+        (f.e>0?Math.abs(o.c.box.min[f.U]-f.c.box.max[f.U]):Math.abs(f.c.box.min[f.U]-o.c.box.max[f.U]))<.03);if(o){used.add(o);mem.push(o)}}
+      const bb=new THREE.Box3();mem.forEach(m=>bb.union(m.c.box));holes.push({f,mem,N:f.N,U:f.U,s:f.s,back:f.back,J:f.J,kind:f.kind,fu0:bb.min[f.U],fu1:bb.max[f.U],fy0:bb.min.y,fy1:bb.max.y})}
+    const mir=comps('mirror').find(c=>{const j=APT.joinery.find(j=>j.id==='J05');if(!j)return false;const C=cen(c.box);return C.x>j.fp[0]-.01&&C.x<j.fp[2]+.01&&C.y>1.2&&C.y<1.86});
+    if(mir)holes.push({mem:[],N:'z',U:'x',s:1,back:mir.box.min.z,J:'J05m',kind:'door',fu0:mir.box.min.x,fu1:mir.box.max.x,fy0:mir.box.min.y,fy1:mir.box.max.y});
+    const flat=new Map(),flatGeo=m=>{let g=flat.get(m);if(!g){g=m.geometry.index?m.geometry.toNonIndexed():m.geometry;flat.set(m,g)}return g};
+    const planes=new Map();for(const h of holes){h.u0=h.fu0+.014;h.u1=h.fu1-.014;h.y0=h.fy0+.014;h.y1=h.fy1-.014;const k=h.J+Math.round(h.back*50);let l=planes.get(k);if(!l)planes.set(k,l=[]);l.push(h);h.inner=new THREE.Group();h.lid=new THREE.Group();h.inner.visible=false;actGroup.add(h.inner,h.lid)}
+    // a flat piece of the original face (grid minus the holes), with its baked texture and light carried over
+    const patch=(r,cuts)=>{const us=[...new Set([r.u0,r.u1,...cuts.flatMap(c=>[c.u0,c.u1])])].filter(u=>u>=r.u0&&u<=r.u1).sort((a,b)=>a-b),ys=[...new Set([r.y0,r.y1,...cuts.flatMap(c=>[c.y0,c.y1])])].filter(y=>y>=r.y0&&y<=r.y1).sort((a,b)=>a-b),P=[],Nn=[],flip=(r.N==='x')===(r.s>0);
+      for(let i=0;i+1<us.length;i++)for(let j=0;j+1<ys.length;j++){const cu=(us[i]+us[i+1])/2,cy=(ys[j]+ys[j+1])/2;if(cuts.some(c=>cu>c.u0&&cu<c.u1&&cy>c.y0&&cy<c.y1))continue;
+        const q=[[us[i],ys[j]],[us[i+1],ys[j]],[us[i+1],ys[j+1]],[us[i],ys[j+1]]];for(const k of flip?[0,2,1,0,3,2]:[0,1,2,0,2,3]){P.push(...(r.N==='x'?[r.n,q[k][1],q[k][0]]:[q[k][0],q[k][1],r.n]));Nn.push(...(r.N==='x'?[r.s,0,0]:[0,0,r.s]))}}
+      if(!P.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));
+      for(const [at,fit] of [['uv',r.fUV],['uv1',r.fL]]){g.setAttribute(at,new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));if(fit)remapUV(g,at,fit,r.U)}
+      const m=new THREE.Mesh(g,r.mat);m.receiveShadow=true;return m};
+    const shell=Object.entries(by).filter(([n])=>/^(white_lacq|shadowgap)$/.test(n)).flatMap(([,l])=>l);
+    for(const hs of planes.values()){const {N,U,s,back}=hs[0],lo=Math.min(...hs.map(h=>h.fu0))-.01,hi=Math.max(...hs.map(h=>h.fu1))+.01,ylo=Math.min(...hs.map(h=>h.fy0))-.12,yhi=Math.max(...hs.map(h=>h.fy1))+.02;
+      for(const mesh of shell){const g=flatGeo(mesh),p=g.attributes.position,nn=g.attributes.normal,rects=new Map();
+        for(let t=0;t<p.count/3;t++){let ok=true,u0=99,u1=-99,y0=99,y1=-99,n=0;for(let o=0;o<3;o++){const i=3*t+o,nv=N==='x'?p.getX(i):p.getZ(i),uv=U==='x'?p.getX(i):p.getZ(i),y=p.getY(i),d=s*(nv-back);
+            if(d<-.0045||d>.001||uv<lo||uv>hi||y<ylo||y>yhi||s*(N==='x'?nn.getX(i):nn.getZ(i))<.9){ok=false;break}n=nv;u0=Math.min(u0,uv);u1=Math.max(u1,uv);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+          if(!ok)continue;const k=[u0,u1,y0,y1,n].map(v=>Math.round(v*1e3)).join();let r=rects.get(k);if(!r)rects.set(k,r={u0,u1,y0,y1,n,N,U,s,tris:[],mat:mesh.material});r.tris.push(t)}
+        for(const r of rects.values()){const over=hs.filter(h=>h.u0<r.u1&&h.u1>r.u0&&h.y0<r.y1&&h.y1>r.y0);if(!over.length)continue;
+          r.fUV=sampleFit(g,r.tris,'uv',U);r.fL=sampleFit(g,r.tris,'uv1',U);addCut({mesh,tris:r.tris},V3(),null,null);
+          const rest=patch(r,over);if(rest)actGroup.add(rest);
+          for(const h of over){const l=patch({...r,u0:Math.max(r.u0,h.u0),u1:Math.min(r.u1,h.u1),y0:Math.max(r.y0,h.y0),y1:Math.min(r.y1,h.y1)},[]);if(l)h.lid.add(l)}}}}
+    let nth={};for(const h of holes){const fp=APT.joinery.find(j=>j.id===h.J.slice(0,3)).fp,W=h.u1-h.u0,Hh=h.y1-h.y0,D=Math.abs(h.back-(h.s>0?fp[h.N==='x'?0:1]:fp[h.N==='x'?2:3]))-.02,g=geoBuf(),i=nth[h.J]=(nth[h.J]??-1)+1;
+      const map=(a,b,c)=>h.N==='x'?[h.back-h.s*c,h.y0+b,h.u0+a]:[h.u0+a,h.y0+b,h.back-h.s*c],glass=geoBuf();let tint=T_PALE,sh=[],rail=0,gl=false,shT=.018;
+      if(h.J==='J05m'){tint=T_WHITE;gl=true;sh=[Hh/3,Hh*2/3];shT=.006}
+      else if(h.kind==='flap')tint=T_STEEL;
+      else if(h.J==='J04'){if(W>0&&h.fy1<1){tint=T_WHITE;sh=[Hh/3,Hh*2/3];h.freezer=true}else if(h.fy0>.9){tint=T_WHITE;gl=true;shT=.006;sh=[.24,.5,.76,1.0].filter(y=>y<Hh-.12)}else sh=[.38,.76,1.12,1.46,1.76]}
+      else if(h.J==='J03')sh=h.kind==='drawer'||h.fy1<1&&i===0?[]:[Hh/2-.01];
+      else if(i%2===0){sh=[.10,Hh-.36];rail=Hh-.43}else sh=[.10,.48,.86,1.24,1.62,Hh-.36];
+      // bays between the shelves; glass shelves leave it one space
+      if(gl){g.cavity(map,W,Hh,D,tint);for(const y of sh)glass.slab(map,[.002,y,.02],[W-.002,y+shT,D-.002],[1,1,1])}
+      else{let y=0;for(const y1 of [...sh,Hh]){const y0=y;if(y1-y0>.03)g.cavity((a,b,c)=>map(a,y0+b,c),W,y1-y0,D,tint);if(y1<Hh)g.slab(map,[0,y1+.0004,.0006],[W,y1+shT-.0004,.0012],tint,1);y=y1+shT}}
+      if(rail){const n=10,R=.0125,cz=D*.5;for(let k=0;k<n;k++){const a0=k*2*Math.PI/n,a1=(k+1)*2*Math.PI/n,am=(a0+a1)/2,pt=(a,x)=>map(x,rail+R*Math.sin(a),cz+R*Math.cos(a)),o=map(0,0,0),e=map(0,Math.sin(am),Math.cos(am)),c=T_CHROME.map(t=>t*(.75+.5*Math.sin(am)));g.quad([pt(a0,0),pt(a0,W),pt(a1,W),pt(a1,0)],[0,1,2].map(i=>e[i]-o[i]),[c,c,c,c])}}
+      if(h.freezer)for(let k=0;k<3;k++){const y0=[0,...sh][k]+(k?shT:0),y1=[...sh,Hh][k];glass.slab(map,[.012,y0+.012,.035],[W-.012,y1-.03,.042],[1,1,1]);g.slab(map,[W*.3,y1-.062,.026],[W*.7,y1-.048,.036],T_WHITE,.8)}
+      if(h.kind==='flap')for(const y of [Hh*.16,Hh*.55]){const r=.003,x0=.03,x1=W-.03,z0=.03,z1=D-.04;   // two wire racks
+        for(const yy of [y,y+.1]){g.slab(map,[x0,yy,z0],[x1,yy+2*r,z0+2*r],T_CHROME,1.3);g.slab(map,[x0,yy,z1],[x1,yy+2*r,z1+2*r],T_CHROME,.9);g.slab(map,[x0,yy,z0],[x0+2*r,yy+2*r,z1],T_CHROME,1.1);g.slab(map,[x1-2*r,yy,z0],[x1,yy+2*r,z1],T_CHROME,1.1)}
+        for(let k=1;k<11;k++){const x=x0+(x1-x0)*k/11;g.slab(map,[x-.0015,y,z0],[x+.0015,y+.003,z1],T_CHROME,1);g.slab(map,[x-.0015,y,z0],[x+.0015,y+.1,z0+.003],T_CHROME,1.2)}}
+      // the carcass edge around the opening
+      const e=[-.0006,-.0001],x0=h.fu0-h.u0+.002,x1=h.fu1-h.u0-.002,b0=h.fy0-h.y0+.002,b1=h.fy1-h.y0-.002;
+      for(const [a,b] of [[[x0,b0],[0,b1]],[[W,b0],[x1,b1]],[[0,b0],[W,0]],[[0,Hh],[W,b1]]])g.slab(map,[a[0],a[1],e[0]],[b[0],b[1],e[1]],tint,.97);
+      const im=g.mesh();h.inner.add(im);const gm=glass.mesh(shelfGlass);if(gm.geometry.attributes.position.count)h.inner.add(gm);
+      h.keys=h.mem.map(m=>m.key);h.inner.userData.bay=h;BAYS.push(h)}}
   // bathroom: the vanity's one-piece front becomes two drawers, the mirror is the mirror cabinet's door
   const J5=APT.joinery.find(j=>j.id==='J05');
   if(J5){const [vx1,vz1,vx2,vz2]=J5.fp,e0=J5.elev||0,vy1=e0+J5.h-.02,gy=e0+.24;
@@ -734,21 +804,19 @@ function setupActs(){
       for(const t of panel.tris){q0.fromBufferAttribute(PP,3*t);q1.fromBufferAttribute(PP,3*t+1).sub(q0);q2.fromBufferAttribute(PP,3*t+2).sub(q0);if(q1.cross(q2).normalize().z>.9)fw.push(t)}
       const fUV=sampleFit(pg,fw,'uv','x'),fL=sampleFit(pg,fw,'uv1','x'),mat=fL?panel.mesh.material:liveMat(panel.mesh.material);
       addCut(panel,V3(),null,null);if(gapc)addCut(gapc,V3(),null,null);
-      for(const [y0,y1,dep] of [[e0+.002,gy-.002,.36],[gy+.002,vy1,.14]]){const key='cab:'+ACTS.length,pv=V3((vx1+vx2)/2,0,vz2),grp=new THREE.Group();grp.position.copy(pv);actGroup.add(grp);
+      for(const [y0,y1,dep] of [[e0+.002,gy-.002,.38],[gy+.002,.728,.38]]){/* the basin block starts at .73 */const key='cab:'+ACTS.length,pv=V3((vx1+vx2)/2,0,vz2),grp=new THREE.Group();grp.position.copy(pv);actGroup.add(grp);
         const fg=new THREE.BoxGeometry(vx2-vx1-.004,y1-y0,.019);fg.translate(pv.x,(y0+y1)/2,pv.z-.0095);fg.setAttribute('uv1',fg.attributes.uv.clone());
         {const P=fg.attributes.position,yo=new Float32Array(P.count);for(let i=0;i<P.count;i++){yo[i]=P.getY(i);P.setY(i,yo[i]+(vz2-P.getZ(i))*(yo[i]>(y0+y1)/2?-1:1))}   // top/bottom faces take the grain just inside the edge
           if(fUV)remapUV(fg,'uv',fUV,'x');for(let i=0;i<P.count;i++)P.setY(i,yo[i]);P.needsUpdate=true}if(fL){const P=fg.attributes.position,sh=y0-(e0+.002);for(let i=0;i<P.count;i++)P.setY(i,P.getY(i)-sh);remapUV(fg,'uv1',fL,'x',[vx1+.03,e0+.03,vx2-.03,gy-.03]);for(let i=0;i<P.count;i++)P.setY(i,P.getY(i)+sh)}/* both drawers take their baked light from the lower panel: the top of the old panel sits in the basin's shadow, which must not travel with an open drawer */fg.translate(-pv.x,0,-pv.z);const fr=new THREE.Mesh(fg,mat);
-        const bh=Math.max(.05,y1-y0-.014),bx=new THREE.Mesh(new THREE.BoxGeometry(vx2-vx1-.05,bh,dep),innerM);bx.position.set(0,y0+.004+bh/2,-.019-dep/2);
+        const vW=vx2-vx1-.05,vH=Math.min(y1-y0-.05,.16),vT=y0+.02+vH,bx=drawerBox(vW,dep,vH,(a,b,c)=>[-vW/2+a,vT-c,-.019-b],key);
         for(const m of [fr,bx]){m.userData.act=key;m.castShadow=m.receiveShadow=true;grp.add(m)}
-        ACTS.push({key,kind:'drawer',grp,base:pv.clone(),N:'z',U:'x',s:1,e:1,t:0,to:0,J:'J05',pos:V3(pv.x,(y0+y1)/2,pv.z)})}}
-    // a pale liner inside the hollow carcass (its baked interior is dark): only its inner faces draw
-    {const lm=innerM.clone();lm.side=THREE.BackSide;const ln=new THREE.Mesh(new THREE.BoxGeometry(vx2-vx1-.04,vy1-e0-.03,vz2-vz1-.045),lm);ln.position.set((vx1+vx2)/2,(e0+vy1)/2+.004,(vz1+vz2)/2-.0025);actGroup.add(ln)}
+        ACTS.push({key,kind:'drawer',grp,base:pv.clone(),N:'z',U:'x',s:1,e:1,t:0,to:0,tr:.3,J:'J05',pos:V3(pv.x,(y0+y1)/2,pv.z)})}}
+    // the hollow carcass gets a pale lining, one bay per drawer
+    {const g=geoBuf(),zf=vz2-.0195,D=zf-vz1-.0205;for(const [y0,y1] of [[e0+.0195,gy-.006],[gy+.006,.73]])g.cavity((a,b,c)=>[vx1+.0195+a,y0+b,zf-c],vx2-vx1-.039,y1-y0,D,T_PALE);g.slab((a,b,c)=>[vx1+.0195+a,b,zf-c],[0,gy-.0056,.0006],[vx2-vx1-.039,gy+.0056,.0012],T_PALE,1);actGroup.add(g.mesh())}
     const mir=comps('mirror').find(c=>{const C=cen(c.box);return C.x>vx1-.01&&C.x<vx2+.01&&C.y>1.2&&C.y<1.86});
     if(mir){const b=mir.box,key='cab:'+ACTS.length,pv=V3(b.min.x,0,b.max.z),grp=new THREE.Group();grp.position.copy(pv);actGroup.add(grp);
       ACTS.push({key,kind:'door',grp,base:pv.clone(),N:'z',U:'x',s:1,e:1,t:0,to:0,J:'J05m',pos:cen(b)});addCut(mir,pv,grp,key,{back:V3(0,0,-1)});
-      const cx=(b.min.x+b.max.x)/2,w=b.max.x-b.min.x,h=b.max.y-b.min.y,inn=new THREE.Mesh(new THREE.BoxGeometry(w-.03,h-.03,.001),innerM);inn.position.set(cx,(b.min.y+b.max.y)/2,b.min.z+.0015);actGroup.add(inn);
-      const shelfM=new THREE.MeshStandardMaterial({color:0xcfd6d4,roughness:.15,transparent:true,opacity:.75});
-      for(const k of [1,2]){const sh=new THREE.Mesh(new THREE.BoxGeometry(w-.04,.006,.002),shelfM);sh.position.set(cx,b.min.y+h*k/3,b.min.z+.0025);actGroup.add(sh)}}}
+      BAYS.find(h=>h.J==='J05m')?.keys.push(key)}}
   // window sashes: pane + sash frame + gaskets + handle; tilt (hinged at the bottom) or turn (hinged opposite the handle), inward
   const panes=[...comps('glass'),...comps('frosted')].map(c=>{const d=dims(c.box),N=d.x<d.z?'x':'z',U=N==='x'?'z':'x';return d[N]<.04&&d[U]>.25&&d.y>.25?{c,d,C:cen(c.box),N,U}:null}).filter(Boolean);
   const frame=[...comps('pvc'),...comps('black')];
@@ -769,9 +837,10 @@ function updateActs(dt){const k=dt*2.2;for(const a of ACTS){
   if(a.kind==='win'){if(a.t===a.to&&a.tl===a.tlTo)continue;a.t=step(a.t,a.to,k);a.tl=step(a.tl,a.tlTo,k*1.5);
     a.grp.rotation.y=(a.N==='x'?a.s*a.e:-a.s*a.e)*1.45*ease(a.t);const ph=(a.N==='x'?-a.s:a.s)*.14*ease(a.tl);if(a.U==='x')a.inner.rotation.x=ph;else a.inner.rotation.z=ph;continue}
   if(a.t===a.to)continue;a.t=step(a.t,a.to,k);const e=ease(a.t);
-  if(a.kind==='drawer'){a.grp.position.copy(a.base);a.grp.position[a.N]+=a.s*.36*e}
+  if(a.kind==='drawer'){a.grp.position.copy(a.base);a.grp.position[a.N]+=a.s*(a.tr||.36)*e}
   else if(a.kind==='flap'){const ph=(a.N==='x'?-a.s:a.s)*1.45*e;if(a.U==='x')a.grp.rotation.x=ph;else a.grp.rotation.z=ph}
-  else a.grp.rotation.y=(a.N==='x'?a.s*a.e:-a.s*a.e)*1.55*e}}
+  else a.grp.rotation.y=(a.N==='x'?a.s*a.e:-a.s*a.e)*1.55*e}
+  for(const h of BAYS){h.acts??=ACTS.filter(a=>h.keys.includes(a.key));const o=h.acts.some(a=>a.t>0||a.to>0);if(h.inner.visible!==o){h.inner.visible=o;h.lid.visible=!o}}}
 // the balcony door is a way out to the loggia once its sash is fully open
 const sashBlocks=(x,z,r)=>{for(const o of APT.openings){if(o.kind!=='balcony')continue;if(ACTS.some(a=>a.op===o.id&&a.t>.6))continue;
   const w=APT.walls.find(w=>w.id===o.wall),t=w.t/2,[x1,z1,x2,z2]=w.axis==='x'?[o.at-o.w/2,w.c-t,o.at+o.w/2,w.c+t]:[w.c-t,o.at-o.w/2,w.c+t,o.at+o.w/2];
@@ -781,7 +850,7 @@ const sashBlocks=(x,z,r)=>{for(const o of APT.openings){if(o.kind!=='balcony')co
 const isVis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
 function pickAct(maxD=Infinity){const objs=[aptModel,actGroup,SWG,furn].filter(Boolean);
   for(const h of ray.intersectObjects(objs,true)){if(h.distance>maxD)return null;if(!isVis(h.object)||[].concat(h.object.material)[0]?.visible===false)continue;if(!fp&&h.point.y>clip.constant+.01)continue;
-    let o=h.object;if(o.userData.act)return o.userData.act;if(o.userData.door)return'door:'+o.userData.door;
+    let o=h.object;if(o.parent?.userData.bay){const op=o.parent.userData.bay.acts?.find(a=>a.to>.5);if(op)return op.key}if(o.userData.act)return o.userData.act;if(o.userData.door)return'door:'+o.userData.door;
     while(o&&!o.userData.id)o=o.parent;if(o)return meshes.get(o.userData.id)?.userData?.glow?'lamp:'+o.userData.id:null;
     if(/glass|frosted/.test([].concat(h.object.material)[0]?.name||''))continue;return null}return null}
 function actLabel(key){const [k,a,b]=key.split(':');
@@ -1740,7 +1809,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-lastT)
  pop.onclick=e=>{const b=e.target.closest('button[data-all]');if(!b)return;const on=b.dataset.all==='1';LIGHTS.forEach(l=>LON[l.id]=on);
    st.items.forEach(it=>{if(meshes.get(it.id)?.userData?.glow)it.on=on});save();lampGlow();if(on&&!LIGHT.fittings){LIGHT.fittings=true;localStorage.setItem('apt.fittings','on');applyLighting()}syncLights()}}
 syncLights();
-window.__acts={ACTS,SWITCHES,LON,LIGHTS,doAct,actLabel,syncLights,wallHit,slideTo,get st(){return st}};   // test hook (used by the review scripts)
+window.__acts={ACTS,BAYS,SWITCHES,LON,LIGHTS,doAct,actLabel,syncLights,wallHit,slideTo,get st(){return st}};   // test hook (used by the review scripts)
 hydrate();
 $('#ceil').value=st.ceiling;$('#ceil').onchange=e=>{const v=Math.min(4,Math.max(2,+e.target.value||2.5));e.target.value=v;st.ceiling=v;save();buildWalls()};
 buildWalls();buildGrid();buildRoomLabels();syncAll();buildMeasures();renderAll();
