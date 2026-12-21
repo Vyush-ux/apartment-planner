@@ -1,0 +1,1266 @@
+{
+ "meta": {
+  "address": "",
+  "listing_area": 81.77,
+  "source": "traced plan, approximate",
+  "frame": "metres; x east, z south, y up; origin = outside-NW corner region (old app origin)",
+  "scale_trace_px_per_m": 81.8,
+  "ceiling": 2.5,
+  "floor_build_up": "+15 mm (oak on screed) ignored",
+  "assumptions": [
+   "ceiling height 2.50 m (not on the plan)",
+   "window sills/heads from photos (+-5 cm)",
+   "wall thickness from line weights",
+   "bath photo is a furnished other unit: finishes only, layout from plan",
+   "kitchen joinery is proposed: flat is let without a kitchen (photo)",
+   "AR and AR 2 are open niches (dashed on the plan)",
+   "three squares in Zimmer 1 = boxed service ducts"
+  ]
+ },
+ "walls": [
+  {
+   "id": "W",
+   "axis": "z",
+   "c": -0.015,
+   "a": -0.14,
+   "b": 7.5,
+   "t": 0.25,
+   "h": 2.5,
+   "kind": "exterior",
+   "src": "plan"
+  },
+  {
+   "id": "N",
+   "axis": "x",
+   "c": -0.015,
+   "a": -0.14,
+   "b": 13.636,
+   "t": 0.25,
+   "h": 2.5,
+   "kind": "exterior",
+   "src": "plan"
+  },
+  {
+   "id": "E",
+   "axis": "z",
+   "c": 13.511,
+   "a": -0.14,
+   "b": 7.5,
+   "t": 0.25,
+   "h": 2.5,
+   "kind": "exterior",
+   "src": "plan"
+  },
+  {
+   "id": "S_K",
+   "axis": "x",
+   "c": 7.375,
+   "a": -0.14,
+   "b": 2.803,
+   "t": 0.25,
+   "h": 2.5,
+   "kind": "exterior",
+   "src": "plan"
+  },
+  {
+   "id": "S_Z4",
+   "axis": "x",
+   "c": 7.375,
+   "a": 9.707,
+   "b": 13.636,
+   "t": 0.25,
+   "h": 2.5,
+   "kind": "exterior",
+   "src": "plan"
+  },
+  {
+   "id": "LOG_E",
+   "axis": "z",
+   "c": 9.827,
+   "a": 6.005,
+   "b": 7.5,
+   "t": 0.24,
+   "h": 2.5,
+   "kind": "exterior",
+   "src": "plan"
+  },
+  {
+   "id": "FAC",
+   "axis": "x",
+   "c": 5.88,
+   "a": 2.803,
+   "b": 9.827,
+   "t": 0.25,
+   "h": 2.5,
+   "kind": "exterior",
+   "src": "plan"
+  },
+  {
+   "id": "W295",
+   "axis": "z",
+   "c": 2.683,
+   "a": 0.11,
+   "b": 7.25,
+   "t": 0.24,
+   "h": 2.5,
+   "kind": "bearing",
+   "src": "plan"
+  },
+  {
+   "id": "W670",
+   "axis": "z",
+   "c": 7.317,
+   "a": 0.11,
+   "b": 5.755,
+   "t": 0.24,
+   "h": 2.5,
+   "kind": "bearing",
+   "src": "plan"
+  },
+  {
+   "id": "W885",
+   "axis": "z",
+   "c": 9.884,
+   "a": 1.589,
+   "b": 6.005,
+   "t": 0.115,
+   "h": 2.5,
+   "kind": "partition",
+   "src": "plan"
+  },
+  {
+   "id": "W1020",
+   "axis": "z",
+   "c": 11.51,
+   "a": 0.11,
+   "b": 2.263,
+   "t": 0.11,
+   "h": 2.5,
+   "kind": "partition",
+   "src": "plan"
+  },
+  {
+   "id": "Y205",
+   "axis": "x",
+   "c": 1.815,
+   "a": 0.11,
+   "b": 2.563,
+   "t": 0.1,
+   "h": 2.5,
+   "kind": "partition",
+   "src": "plan"
+  },
+  {
+   "id": "Y195",
+   "axis": "x",
+   "c": 1.644,
+   "a": 7.437,
+   "b": 9.941,
+   "t": 0.11,
+   "h": 2.5,
+   "kind": "partition",
+   "src": "plan"
+  },
+  {
+   "id": "Y255",
+   "axis": "x",
+   "c": 2.323,
+   "a": 9.941,
+   "b": 13.386,
+   "t": 0.12,
+   "h": 2.5,
+   "kind": "partition",
+   "src": "plan"
+  },
+  {
+   "id": "PAR",
+   "axis": "x",
+   "c": 7.4,
+   "a": 2.803,
+   "b": 9.707,
+   "t": 0.16,
+   "h": 1.0,
+   "kind": "parapet",
+   "src": "plan+photo"
+  }
+ ],
+ "openings": [
+  {
+   "id": "D00",
+   "wall": "N",
+   "at": 1.284,
+   "w": 0.9,
+   "kind": "entrance",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "hall1",
+   "hinge": "-x",
+   "src": "plan",
+   "note": "flat entrance door; opens into Flur 1"
+  },
+  {
+   "id": "D01",
+   "wall": "Y205",
+   "at": 1.259,
+   "w": 0.885,
+   "kind": "door",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "kitchen",
+   "hinge": "-x",
+   "src": "plan",
+   "note": ""
+  },
+  {
+   "id": "D02",
+   "wall": "W295",
+   "at": 1.119,
+   "w": 0.885,
+   "kind": "door",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "z1",
+   "hinge": "-z",
+   "src": "plan",
+   "note": ""
+  },
+  {
+   "id": "D03",
+   "wall": "W295",
+   "at": 5.171,
+   "w": 0.8,
+   "kind": "door",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "kitchen",
+   "hinge": "+z",
+   "src": "plan",
+   "note": ""
+  },
+  {
+   "id": "D04",
+   "wall": "W670",
+   "at": 1.133,
+   "w": 0.885,
+   "kind": "door",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "hall2",
+   "hinge": "+z",
+   "src": "plan",
+   "note": ""
+  },
+  {
+   "id": "D05",
+   "wall": "Y195",
+   "at": 8.936,
+   "w": 0.76,
+   "kind": "door",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "z2",
+   "hinge": "+x",
+   "src": "plan",
+   "note": ""
+  },
+  {
+   "id": "D06",
+   "wall": "Y255",
+   "at": 11.021,
+   "w": 0.885,
+   "kind": "door",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "z4",
+   "hinge": "-x",
+   "src": "plan",
+   "note": ""
+  },
+  {
+   "id": "D07",
+   "wall": "W1020",
+   "at": 1.149,
+   "w": 0.76,
+   "kind": "door",
+   "sill": 0.0,
+   "head": 2.01,
+   "into": "bath",
+   "hinge": "+z",
+   "src": "plan",
+   "note": ""
+  },
+  {
+   "id": "D08",
+   "wall": "FAC",
+   "at": 3.9,
+   "w": 0.83,
+   "kind": "balcony",
+   "sill": 0.0,
+   "head": 2.2,
+   "into": "z1",
+   "hinge": "-x",
+   "src": "plan+photo",
+   "note": "glazed tilt-turn door, part of the Zimmer 1 window wall"
+  },
+  {
+   "id": "F01",
+   "wall": "FAC",
+   "at": 5.489,
+   "w": 2.27,
+   "kind": "window",
+   "sill": 0.85,
+   "head": 2.2,
+   "into": null,
+   "hinge": null,
+   "src": "plan+photo",
+   "note": "3 sashes (photo)"
+  },
+  {
+   "id": "F02",
+   "wall": "FAC",
+   "at": 8.45,
+   "w": 1.55,
+   "kind": "window",
+   "sill": 0.85,
+   "head": 2.2,
+   "into": null,
+   "hinge": null,
+   "src": "plan+photo",
+   "note": "2 sashes; plan shows 1.9 m, photo shows piers both sides"
+  },
+  {
+   "id": "F03",
+   "wall": "S_Z4",
+   "at": 11.265,
+   "w": 2.19,
+   "kind": "window",
+   "sill": 0.85,
+   "head": 2.2,
+   "into": null,
+   "hinge": null,
+   "src": "plan+photo",
+   "note": "2 sashes"
+  },
+  {
+   "id": "F04",
+   "wall": "S_K",
+   "at": 1.345,
+   "w": 2.0,
+   "kind": "window",
+   "sill": 0.95,
+   "head": 2.2,
+   "into": null,
+   "hinge": null,
+   "src": "plan",
+   "note": "sill height assumed (kitchen worktop clearance)"
+  },
+  {
+   "id": "F05",
+   "wall": "E",
+   "at": 1.119,
+   "w": 1.5,
+   "kind": "window",
+   "sill": 1.2,
+   "head": 2.15,
+   "into": null,
+   "hinge": null,
+   "src": "plan",
+   "note": "high bathroom window over the tub; sill assumed"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "hall1",
+   "name": "Flur 1",
+   "code": "F1",
+   "poly": [
+    [
+     0.59,
+     0.11
+    ],
+    [
+     2.563,
+     0.11
+    ],
+    [
+     2.563,
+     1.765
+    ],
+    [
+     0.59,
+     1.765
+    ]
+   ],
+   "listed": 3.08,
+   "area": 3.27,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W1",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "ar1",
+   "name": "Abstellnische (AR)",
+   "code": "AR1",
+   "poly": [
+    [
+     0.11,
+     0.11
+    ],
+    [
+     0.59,
+     0.11
+    ],
+    [
+     0.59,
+     1.765
+    ],
+    [
+     0.11,
+     1.765
+    ]
+   ],
+   "listed": 0.79,
+   "note": "open niche: dashed on plan, no wall",
+   "area": 0.79,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W1",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "kitchen",
+   "name": "Küche",
+   "code": "K",
+   "poly": [
+    [
+     0.11,
+     1.865
+    ],
+    [
+     2.563,
+     1.865
+    ],
+    [
+     2.563,
+     7.25
+    ],
+    [
+     0.11,
+     7.25
+    ]
+   ],
+   "listed": 12.68,
+   "area": 13.21,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W1",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "z1",
+   "name": "Zimmer 1 · Wohnen",
+   "code": "Z1",
+   "poly": [
+    [
+     2.803,
+     0.11
+    ],
+    [
+     7.197,
+     0.11
+    ],
+    [
+     7.197,
+     5.755
+    ],
+    [
+     2.803,
+     5.755
+    ]
+   ],
+   "listed": 23.67,
+   "area": 24.8,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W1",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "ar2",
+   "name": "Abstellnische (AR) 2",
+   "code": "AR2",
+   "poly": [
+    [
+     7.437,
+     0.11
+    ],
+    [
+     11.455,
+     0.11
+    ],
+    [
+     11.455,
+     0.61
+    ],
+    [
+     7.437,
+     0.61
+    ]
+   ],
+   "listed": 1.99,
+   "note": "open niche along the corridor: dashed on plan",
+   "area": 2.01,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W1",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "hall2",
+   "name": "Flur 2",
+   "code": "F2",
+   "poly": [
+    [
+     7.437,
+     0.61
+    ],
+    [
+     11.455,
+     0.61
+    ],
+    [
+     11.455,
+     2.263
+    ],
+    [
+     9.941,
+     2.263
+    ],
+    [
+     9.941,
+     1.589
+    ],
+    [
+     7.437,
+     1.589
+    ]
+   ],
+   "listed": 4.91,
+   "area": 4.95,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W1",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "z2",
+   "name": "Zimmer 2 · Arbeiten",
+   "code": "Z2",
+   "poly": [
+    [
+     7.437,
+     1.699
+    ],
+    [
+     9.827,
+     1.699
+    ],
+    [
+     9.827,
+     5.755
+    ],
+    [
+     7.437,
+     5.755
+    ]
+   ],
+   "listed": 16.31,
+   "note": "listing area label looks swapped with Zimmer 4",
+   "area": 9.69,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W1",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "bath",
+   "name": "Bad",
+   "code": "B",
+   "poly": [
+    [
+     11.565,
+     0.11
+    ],
+    [
+     13.386,
+     0.11
+    ],
+    [
+     13.386,
+     2.263
+    ],
+    [
+     11.565,
+     2.263
+    ]
+   ],
+   "listed": 3.95,
+   "area": 3.92,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F2",
+    "walls": "W3",
+    "ceiling": "C2",
+    "skirting": null
+   }
+  },
+  {
+   "id": "z4",
+   "name": "Zimmer 4 · Schlafen",
+   "code": "Z4",
+   "poly": [
+    [
+     9.941,
+     2.383
+    ],
+    [
+     13.386,
+     2.383
+    ],
+    [
+     13.386,
+     7.25
+    ],
+    [
+     9.941,
+     7.25
+    ]
+   ],
+   "listed": 9.56,
+   "note": "listing area label looks swapped with Zimmer 2",
+   "area": 16.77,
+   "ceiling": 2.5,
+   "finishes": {
+    "floor": "F1",
+    "walls": "W2",
+    "ceiling": "C1",
+    "skirting": "S1"
+   }
+  },
+  {
+   "id": "loggia",
+   "name": "Loggia",
+   "code": "L",
+   "poly": [
+    [
+     2.803,
+     6.005
+    ],
+    [
+     9.707,
+     6.005
+    ],
+    [
+     9.707,
+     7.32
+    ],
+    [
+     2.803,
+     7.32
+    ]
+   ],
+   "listed": 4.79,
+   "note": "counted at 1/2 in the listing",
+   "area": 9.08,
+   "ceiling": 2.45,
+   "finishes": {
+    "floor": "F3",
+    "walls": "W4",
+    "ceiling": "C3",
+    "skirting": null
+   }
+  }
+ ],
+ "finishes": {
+  "F1": {
+   "name": "Engineered oak, natural oiled",
+   "spec": "1-strip plank 180 x 1800 mm, brushed, matt oil, light-warm tone; laid over existing screed",
+   "color": "#c49a6c",
+   "rough": 0.55,
+   "src": "design",
+   "existing": "bare cement screed (photos)"
+  },
+  "F2": {
+   "name": "Porcelain floor tile, warm beige",
+   "spec": "30 x 60 cm, matt, light grout",
+   "color": "#cbbba1",
+   "rough": 0.45,
+   "src": "photo"
+  },
+  "F3": {
+   "name": "Mosaic tile, white-grey",
+   "spec": "2 x 2 cm ceramic mosaic, frost-proof",
+   "color": "#d9d6cf",
+   "rough": 0.6,
+   "src": "photo"
+  },
+  "W1": {
+   "name": "Smooth plaster, warm white emulsion",
+   "spec": "matt, RAL 9010-ish warm white",
+   "color": "#f1ede4",
+   "rough": 0.92,
+   "src": "photo+design"
+  },
+  "W2": {
+   "name": "Smooth plaster, soft clay accent (bed wall)",
+   "spec": "matt, muted clay beige",
+   "color": "#d8c6b1",
+   "rough": 0.92,
+   "src": "design"
+  },
+  "W3": {
+   "name": "Wall tile, white gloss",
+   "spec": "30 x 60 cm, landscape, to 2.00 m; warm white paint above",
+   "color": "#f4f3ef",
+   "rough": 0.12,
+   "src": "photo"
+  },
+  "W4": {
+   "name": "Facade: render, light grey; side walls red-brown",
+   "spec": "as existing",
+   "color": "#8a4b3a",
+   "rough": 0.85,
+   "src": "photo"
+  },
+  "K1": {
+   "name": "Kitchen splashback tile, white gloss",
+   "spec": "30 x 60 cm, 2 rows between worktop and wall units",
+   "color": "#f6f6f3",
+   "rough": 0.1,
+   "src": "photo"
+  },
+  "C1": {
+   "name": "Ceiling, white emulsion",
+   "spec": "matt, brilliant white",
+   "color": "#f7f6f2",
+   "rough": 0.95,
+   "src": "photo"
+  },
+  "C2": {
+   "name": "Ceiling, white moisture-resistant paint",
+   "spec": "matt",
+   "color": "#f7f6f2",
+   "rough": 0.9,
+   "src": "assumption"
+  },
+  "C3": {
+   "name": "Loggia soffit, white render",
+   "spec": "",
+   "color": "#e9e7e2",
+   "rough": 0.95,
+   "src": "photo"
+  },
+  "S1": {
+   "name": "Skirting, white lacquered MDF",
+   "spec": "60 x 16 mm, square top",
+   "color": "#f5f3ee",
+   "rough": 0.4,
+   "src": "design"
+  },
+  "D1": {
+   "name": "Internal door, white lacquer flush leaf + white frame",
+   "spec": "leaf 40 mm; stainless lever on round rose",
+   "color": "#f4f3ef",
+   "rough": 0.35,
+   "src": "photo"
+  },
+  "D2": {
+   "name": "Entrance door, white flush, security",
+   "spec": "leaf 65 mm, stainless lever + escutcheon, door viewer",
+   "color": "#f2f1ec",
+   "rough": 0.35,
+   "src": "photo"
+  },
+  "WN": {
+   "name": "Windows, white PVC tilt-turn",
+   "spec": "70 mm profile, double glazing, white sill boards inside",
+   "color": "#f3f3f1",
+   "rough": 0.3,
+   "src": "photo"
+  },
+  "RAD": {
+   "name": "Panel radiator, white",
+   "spec": "type 22, 600 mm high, under windows; towel radiator in kitchen",
+   "color": "#f2f2f0",
+   "rough": 0.35,
+   "src": "photo"
+  },
+  "J1": {
+   "name": "Joinery fronts, warm cashmere matt lacquer",
+   "spec": "handleless push or slim oak pull",
+   "color": "#d9cfc0",
+   "rough": 0.5,
+   "src": "design"
+  },
+  "J2": {
+   "name": "Oak veneer, natural oiled (shelves, worktop edge)",
+   "spec": "",
+   "color": "#b98d5e",
+   "rough": 0.5,
+   "src": "design"
+  },
+  "J3": {
+   "name": "Worktop, light terrazzo-look compact laminate",
+   "spec": "12 mm, warm white with grey chips",
+   "color": "#e7e2da",
+   "rough": 0.35,
+   "src": "design"
+  }
+ },
+ "joinery": [
+  {
+   "id": "J01",
+   "room": "ar1",
+   "name": "Hall wardrobe in the AR niche",
+   "fp": [
+    0.11,
+    0.11,
+    0.59,
+    1.7449999999999999
+   ],
+   "h": 2.4,
+   "elev": 0,
+   "fronts": "J1",
+   "doors": 2,
+   "face": "+x",
+   "src": "design",
+   "note": "full-height, 2 doors, hanging rail + hat shelf; fills the 0.48 m niche"
+  },
+  {
+   "id": "J02",
+   "room": "ar2",
+   "name": "Corridor storage wall in the AR 2 niche",
+   "fp": [
+    8.3,
+    0.11,
+    11.435,
+    0.59
+   ],
+   "h": 2.4,
+   "elev": 0,
+   "fronts": "J1",
+   "doors": 6,
+   "face": "+z",
+   "src": "design",
+   "note": "0.48 deep; leaves the existing distribution board (x 7.55-8.15) free"
+  },
+  {
+   "id": "J03",
+   "room": "kitchen",
+   "name": "Kitchen run, east wall",
+   "fp": [
+    1.943,
+    1.865,
+    2.563,
+    4.741
+   ],
+   "h": 0.91,
+   "elev": 0,
+   "fronts": "J1",
+   "top": "J3",
+   "face": "-x",
+   "src": "design",
+   "parts": [
+    "sink 80 + dishwasher 60 under, mixer tap",
+    "drawers 60",
+    "induction hob 60 + oven under",
+    "drawers rest"
+   ],
+   "note": "worktop 910 mm; wall units 350 deep from 1.45 to 2.20 starting 0.6 m from the north wall (water heater + fanlight stay free), extractor over the hob"
+  },
+  {
+   "id": "J04",
+   "room": "kitchen",
+   "name": "Tall units, west wall (fridge-freezer + larder)",
+   "fp": [
+    0.11,
+    3.05,
+    0.73,
+    4.27
+   ],
+   "h": 2.2,
+   "elev": 0,
+   "fronts": "J1",
+   "face": "+x",
+   "src": "design"
+  },
+  {
+   "id": "J05",
+   "room": "bath",
+   "name": "Vanity under the basin + mirror cabinet",
+   "fp": [
+    12.55,
+    0.11,
+    13.25,
+    0.5700000000000001
+   ],
+   "h": 0.55,
+   "elev": 0.3,
+   "fronts": "J2",
+   "face": "+z",
+   "src": "design",
+   "note": "wall-hung, 700 x 460; mirror cabinet 700 x 650 above at 1.20 m with LED"
+  },
+  {
+   "id": "J06",
+   "room": "z4",
+   "name": "Bedroom wardrobe, west wall",
+   "fp": [
+    9.941,
+    3.3529999999999998,
+    10.561,
+    5.353
+   ],
+   "h": 2.4,
+   "elev": 0,
+   "fronts": "J1",
+   "doors": 4,
+   "face": "+x",
+   "src": "design"
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "R01",
+   "kind": "radiator",
+   "room": "z1",
+   "wall": "FAC",
+   "at": 5.489,
+   "w": 1.6,
+   "h": 0.6,
+   "elev": 0.15,
+   "src": "photo"
+  },
+  {
+   "id": "R02",
+   "kind": "radiator",
+   "room": "z2",
+   "wall": "FAC",
+   "at": 8.45,
+   "w": 1.2,
+   "h": 0.6,
+   "elev": 0.15,
+   "src": "photo"
+  },
+  {
+   "id": "R03",
+   "kind": "radiator",
+   "room": "z4",
+   "wall": "S_Z4",
+   "at": 11.265,
+   "w": 1.6,
+   "h": 0.6,
+   "elev": 0.15,
+   "src": "photo"
+  },
+  {
+   "id": "R04",
+   "kind": "towel_radiator",
+   "room": "kitchen",
+   "wall": "W",
+   "at": 2.165,
+   "w": 0.5,
+   "h": 1.2,
+   "elev": 0.3,
+   "src": "photo"
+  },
+  {
+   "id": "R05",
+   "kind": "towel_radiator",
+   "room": "bath",
+   "wall": "W1020",
+   "at": 0.45,
+   "w": 0.5,
+   "h": 1.1,
+   "elev": 0.35,
+   "src": "assumption"
+  },
+  {
+   "id": "WH1",
+   "kind": "water_heater",
+   "room": "kitchen",
+   "wall": "Y205",
+   "at": 2.3,
+   "w": 0.23,
+   "h": 0.4,
+   "elev": 1.55,
+   "src": "photo",
+   "note": "instantaneous water heater over the sink corner"
+  },
+  {
+   "id": "FL1",
+   "kind": "fanlight",
+   "room": "kitchen",
+   "wall": "Y205",
+   "at": 2.13,
+   "w": 0.74,
+   "h": 0.3,
+   "elev": 1.98,
+   "src": "photo",
+   "note": "high glazed borrowed-light panel to Flur 1"
+  },
+  {
+   "id": "DB1",
+   "kind": "distribution_board",
+   "room": "hall2",
+   "wall": "N",
+   "at": 7.85,
+   "w": 0.6,
+   "h": 0.85,
+   "elev": 1.1,
+   "src": "photo",
+   "note": "grey wall-hung board (photo of the corridor)"
+  },
+  {
+   "id": "IC1",
+   "kind": "intercom",
+   "room": "hall1",
+   "wall": "N",
+   "at": 1.904,
+   "w": 0.09,
+   "h": 0.2,
+   "elev": 1.45,
+   "src": "photo"
+  },
+  {
+   "id": "SH1",
+   "kind": "duct",
+   "room": "z1",
+   "fp": [
+    2.803,
+    0.11,
+    3.73,
+    0.42
+   ],
+   "h": 2.5,
+   "src": "plan",
+   "note": "three small squares on the plan: service ducts, boxed in (assumption)"
+  },
+  {
+   "id": "TUB",
+   "kind": "bathtub",
+   "room": "bath",
+   "fp": [
+    11.62,
+    1.513,
+    13.386,
+    2.263
+   ],
+   "h": 0.58,
+   "src": "plan"
+  },
+  {
+   "id": "WC1",
+   "kind": "wc",
+   "room": "bath",
+   "wall": "N",
+   "at": 12.03,
+   "src": "plan",
+   "note": "wall-hung WC"
+  },
+  {
+   "id": "WB1",
+   "kind": "basin",
+   "room": "bath",
+   "wall": "N",
+   "at": 12.9,
+   "w": 0.6,
+   "src": "plan"
+  },
+  {
+   "id": "DP1",
+   "kind": "downpipe",
+   "room": "loggia",
+   "at": [
+    9.627,
+    7.24
+   ],
+   "src": "plan"
+  }
+ ],
+ "lights": [
+  {
+   "id": "L01",
+   "room": "hall1",
+   "kind": "ceiling_round",
+   "at": [
+    1.45,
+    0.95
+   ],
+   "d": 0.3,
+   "lm": 1100,
+   "src": "design"
+  },
+  {
+   "id": "L02",
+   "room": "kitchen",
+   "kind": "ceiling_round",
+   "at": [
+    1.33,
+    3.6
+   ],
+   "d": 0.4,
+   "lm": 1800,
+   "src": "design"
+  },
+  {
+   "id": "L03",
+   "room": "kitchen",
+   "kind": "strip",
+   "at": [
+    2.17,
+    3.05
+   ],
+   "len": 2.0,
+   "lm": 700,
+   "src": "design",
+   "note": "under wall units"
+  },
+  {
+   "id": "L04",
+   "room": "kitchen",
+   "kind": "pendant_small",
+   "at": [
+    1.33,
+    6.35
+   ],
+   "d": 0.25,
+   "drop": 0.75,
+   "lm": 450,
+   "src": "design",
+   "note": "over the small table"
+  },
+  {
+   "id": "L05",
+   "room": "z1",
+   "kind": "pendant_linen",
+   "at": [
+    5.0,
+    1.45
+   ],
+   "d": 0.5,
+   "drop": 0.8,
+   "lm": 1500,
+   "src": "design",
+   "note": "over the dining table"
+  },
+  {
+   "id": "L06",
+   "room": "z1",
+   "kind": "ceiling_round",
+   "at": [
+    5.0,
+    3.85
+   ],
+   "d": 0.45,
+   "lm": 1600,
+   "src": "design"
+  },
+  {
+   "id": "L07",
+   "room": "hall2",
+   "kind": "ceiling_round",
+   "at": [
+    8.6,
+    1.1
+   ],
+   "d": 0.3,
+   "lm": 900,
+   "src": "design"
+  },
+  {
+   "id": "L08",
+   "room": "hall2",
+   "kind": "ceiling_round",
+   "at": [
+    10.7,
+    1.3
+   ],
+   "d": 0.3,
+   "lm": 900,
+   "src": "design"
+  },
+  {
+   "id": "L09",
+   "room": "bath",
+   "kind": "ceiling_round",
+   "at": [
+    12.47,
+    1.15
+   ],
+   "d": 0.3,
+   "lm": 1200,
+   "src": "design"
+  },
+  {
+   "id": "L10",
+   "room": "z2",
+   "kind": "pendant_linen",
+   "at": [
+    8.63,
+    3.6
+   ],
+   "d": 0.4,
+   "drop": 0.7,
+   "lm": 1200,
+   "src": "design"
+  },
+  {
+   "id": "L11",
+   "room": "z4",
+   "kind": "pendant_linen",
+   "at": [
+    12.15,
+    5.0
+   ],
+   "d": 0.5,
+   "drop": 0.7,
+   "lm": 1400,
+   "src": "design"
+  },
+  {
+   "id": "L12",
+   "room": "loggia",
+   "kind": "wall_light",
+   "at": [
+    3.3,
+    6.07
+   ],
+   "elev": 2.0,
+   "lm": 400,
+   "src": "design"
+  }
+ ]
+}

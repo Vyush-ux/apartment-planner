@@ -1,0 +1,239 @@
+{
+ "sofa_220": {
+  "type": "sofa",
+  "w": 2.2,
+  "d": 0.95,
+  "h": 0.85,
+  "tris": 19452
+ },
+ "sofa_160": {
+  "type": "sofa",
+  "w": 1.6,
+  "d": 0.9,
+  "h": 0.85,
+  "tris": 15996
+ },
+ "bed_160": {
+  "type": "bed",
+  "w": 1.6,
+  "d": 2.0,
+  "h": 0.45,
+  "tris": 74668
+ },
+ "bed_90": {
+  "type": "bed",
+  "w": 0.9,
+  "d": 2.0,
+  "h": 0.45,
+  "tris": 71212
+ },
+ "chair_dining": {
+  "type": "chair",
+  "w": 0.45,
+  "d": 0.45,
+  "h": 0.88,
+  "tris": 3008
+ },
+ "chair_office": {
+  "type": "chair",
+  "w": 0.5,
+  "d": 0.5,
+  "h": 0.9,
+  "tris": 6392
+ },
+ "table_dining": {
+  "type": "table",
+  "w": 1.6,
+  "d": 0.85,
+  "h": 0.75,
+  "tris": 888
+ },
+ "table_square": {
+  "type": "table",
+  "w": 0.8,
+  "d": 0.8,
+  "h": 0.75,
+  "tris": 632
+ },
+ "table_coffee": {
+  "type": "table",
+  "w": 1.0,
+  "d": 0.55,
+  "h": 0.4,
+  "tris": 1884
+ },
+ "desk": {
+  "type": "desk",
+  "w": 1.4,
+  "d": 0.7,
+  "h": 0.75,
+  "tris": 2148
+ },
+ "wardrobe_100": {
+  "type": "wardrobe",
+  "w": 1.0,
+  "d": 0.6,
+  "h": 2.0,
+  "tris": 1128
+ },
+ "wardrobe_200": {
+  "type": "wardrobe",
+  "w": 2.0,
+  "d": 0.6,
+  "h": 2.3,
+  "tris": 1880
+ },
+ "shelf": {
+  "type": "shelf",
+  "w": 0.8,
+  "d": 0.3,
+  "h": 1.8,
+  "tris": 37180
+ },
+ "tvunit": {
+  "type": "tvunit",
+  "w": 1.6,
+  "d": 0.4,
+  "h": 0.5,
+  "tris": 2444
+ },
+ "nightstand": {
+  "type": "nightstand",
+  "w": 0.45,
+  "d": 0.4,
+  "h": 0.5,
+  "tris": 1356
+ },
+ "fridge": {
+  "type": "fridge",
+  "w": 0.6,
+  "d": 0.65,
+  "h": 1.85,
+  "tris": 1128
+ },
+ "washer": {
+  "type": "washer",
+  "w": 0.6,
+  "d": 0.6,
+  "h": 0.85,
+  "tris": 1236
+ },
+ "lamp": {
+  "type": "lamp",
+  "w": 0.34,
+  "d": 0.34,
+  "h": 1.6,
+  "tris": 872
+ },
+ "lamp_table": {
+  "type": "lamp_table",
+  "w": 0.3,
+  "d": 0.3,
+  "h": 0.5,
+  "tris": 808
+ },
+ "armchair": {
+  "type": "armchair",
+  "w": 0.82,
+  "d": 0.86,
+  "h": 0.8,
+  "tris": 10624
+ },
+ "table_round": {
+  "type": "table",
+  "w": 0.8,
+  "d": 0.8,
+  "h": 0.75,
+  "tris": 992
+ },
+ "chair_bistro": {
+  "type": "chair",
+  "w": 0.42,
+  "d": 0.46,
+  "h": 0.82,
+  "tris": 2632
+ },
+ "chest": {
+  "type": "chest",
+  "w": 1.2,
+  "d": 0.42,
+  "h": 0.78,
+  "tris": 2148
+ },
+ "pendant": {
+  "type": "pendant",
+  "w": 0.5,
+  "d": 0.5,
+  "h": 0.3,
+  "tris": 1144
+ },
+ "wall_light": {
+  "type": "wall_light",
+  "w": 0.18,
+  "d": 0.12,
+  "h": 0.25,
+  "tris": 580
+ },
+ "plant": {
+  "type": "plant",
+  "w": 0.45,
+  "d": 0.45,
+  "h": 1.3,
+  "tris": 11104
+ },
+ "rug": {
+  "type": "rug",
+  "w": 2.4,
+  "d": 1.7,
+  "h": 0.012,
+  "tris": 12440
+ },
+ "art_l": {
+  "type": "art",
+  "w": 1.35,
+  "d": 0.03,
+  "h": 0.88,
+  "tris": 1968
+ },
+ "art_m": {
+  "type": "art",
+  "w": 0.9,
+  "d": 0.03,
+  "h": 0.65,
+  "tris": 1968
+ },
+ "art_s": {
+  "type": "art",
+  "w": 0.6,
+  "d": 0.03,
+  "h": 0.45,
+  "tris": 1968
+ },
+ "art_p": {
+  "type": "art",
+  "w": 0.5,
+  "d": 0.03,
+  "h": 0.7,
+  "tris": 1968
+ },
+ "art_ps": {
+  "type": "art",
+  "w": 0.4,
+  "d": 0.03,
+  "h": 0.52,
+  "tris": 1968
+ },
+ "box": {
+  "type": "box",
+  "w": 0.5,
+  "d": 0.5,
+  "h": 0.5,
+  "tris": 232
+ },
+ "person": {
+  "type": "person",
+  "w": 0.5,
+  "d": 0.3,
+  "h": 1.75
+ }
+}
