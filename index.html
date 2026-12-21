@@ -1353,13 +1353,15 @@ $('#impLink').onclick=async()=>{
     const html=await viaProxy(url);const doc=new DOMParser().parseFromString(html,'text/html');
     const meta=n=>doc.querySelector(`meta[property="${n}"],meta[name="${n}"]`)?.content;
     const p=ldProducts(doc)[0]||{};
-    const name=(p.name||meta('og:title')||doc.title||'').toString().trim();if(name&&!$('#f_name').value)$('#f_name').value=name.slice(0,60);
+    const name=(p.name||meta('og:title')||doc.title||'').toString().trim();
     const offers=[].concat(p.offers||[]);const spec=[].concat(offers[0]?.priceSpecification||[]).find(x=>x&&x.price!=null);const price=parseFloat((offers[0]?.price??spec?.price??offers[0]?.lowPrice??meta('product:price:amount')??meta('og:price:amount')??'').toString().replace(',','.'));
-    if(price&&!$('#f_price').value)$('#f_price').value=price;
+    
     const qv=v=>v==null?null:typeof v==='object'?{v:v.value??v['@value'],u:v.unitCode||v.unitText}:{v};
     const dims={};for(const [k,key] of [['w','width'],['d','depth'],['h','height']]){const q=qv(p[key]);if(q?.v){const x=parseFloat(String(q.v).replace(',','.'));const u=(q.u||'').toString().toLowerCase();dims[k]=u.includes('mm')||u==='mmt'?x/10:u==='mtr'||u==='m'?x*100:x}}
     doc.querySelectorAll('script,style,noscript,template,svg').forEach(e=>e.remove());const words=(doc.body?.innerHTML||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').replace(/(?:Verpackung|Packaging)\b.{0,250}?(?:Breite|Width|Länge|Length):.*$/i,'').slice(0,200000);const td=parseDims(words+' '+(p.description||''));
     for(const k of ['w','d','h'])dims[k]=dims[k]||td[k];
+    if(!p.name&&!price&&!(dims.w||dims.d||dims.h))throw new Error('the shop blocked it, or the product is gone');
+    if(name&&!$('#f_name').value)$('#f_name').value=name.slice(0,60);if(price&&!$('#f_price').value)$('#f_price').value=price;
     const n=applyDims(dims);
     const cands=[...[].concat(p.image||[]).map(i=>typeof i==='string'?i:i?.contentUrl||i?.url),meta('og:image')].filter(Boolean).slice(0,3);
     let imgOk=false;
